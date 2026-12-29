@@ -1241,20 +1241,20 @@
         ["La prime de partage de la valeur est-elle exonérée de cotisations ?","Oui, « dans la limite de 3 000 € », « portée à 6 000 € » dans certains cas.","BOSS, Épargne salariale, § 80 et 90","https://boss.gouv.fr/portail/accueil/autres-elements-de-remuneration/epargne-salariale.html#80"]
       ],
       [
-        ["Récupère les statuts à jour de cette société.","Voici les derniers statuts déposés à l'INPI."],
-        ["Retrouve l'annonce de la vente de ce fonds de commerce.","Voici l'annonce publiée au BODACC."],
-        ["Récupère les derniers comptes annuels de cette société.","Voici les derniers comptes déposés à l'INPI."],
-        ["Trouve l'acte de nomination du dirigeant actuel.","Voici le procès-verbal déposé à l'INPI."],
-        ["Retrouve l'annonce d'immatriculation de cette société.","Voici l'annonce publiée au BODACC."],
-        ["Trouve l'acte de transfert du siège social.","Voici l'acte déposé à l'INPI."],
-        ["Trouve l'acte constatant la dernière augmentation de capital.","Voici l'acte déposé à l'INPI."],
-        ["Retrouve l'annonce du dernier dépôt des comptes.","Voici l'annonce publiée au BODACC."]
+        ["Récupère les statuts à jour de cette société X.","Voici les derniers statuts déposés à l'INPI."],
+        ["Retrouve l'annonce de la vente du fonds de commerce de cette société X.","Voici l'annonce publiée au BODACC."],
+        ["Récupère les derniers comptes annuels de cette société X.","Voici les derniers comptes déposés à l'INPI."],
+        ["Trouve l'acte de nomination du dirigeant actuel de cette société X.","Voici le procès-verbal déposé à l'INPI."],
+        ["Retrouve l'annonce d'immatriculation de cette société X.","Voici l'annonce publiée au BODACC."],
+        ["Trouve l'acte de transfert du siège social de cette société X.","Voici l'acte déposé à l'INPI."],
+        ["Trouve l'acte constatant la dernière augmentation de capital de cette société X.","Voici l'acte déposé à l'INPI."],
+        ["Retrouve l'annonce du dernier dépôt des comptes de cette société X.","Voici l'annonce publiée au BODACC."]
       ]
     ];
     const schema = document.getElementById('schema'), wires = document.getElementById('wires');
     const rows = [...document.querySelectorAll('#sources li')];
     const q = schema.querySelector('.q'), a = schema.querySelector('.a');
-    const nb = s => s.replace(/ ([?;:!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/(n°|p\.|art\.|L\.|aff\.|req\.|§|pts?|\d(?= [%€])) /gi, '$1\u00a0');
+    const nb = s => s.replace(/ ([?;:!»])/g, '\u00a0$1').replace('société X', 'société\u00a0X').replace(/« /g, '«\u00a0').replace(/(n°|p\.|art\.|L\.|aff\.|req\.|§|pts?|\d(?= [%€])) /gi, '$1\u00a0');
     // Départ au hasard pour chaque source, puis l'exemple suivant à chaque passage
     const turn = examples.map(s => Math.floor(Math.random() * s.length));
     let current = 1, there = [], back = [], timers = [];
