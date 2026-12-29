@@ -4,7 +4,7 @@
 
 ## Ce que nous faisons
 
-Nomos accompagne les avocats et juristes dans la maîtrise de l'IA agentique juridique et la construction de leurs propres outils. L'accompagnement se déroule sur 20 heures, en intra-cabinet.
+Nomos accompagne les avocats et juristes dans la maîtrise de l'IA agentique juridique et la construction de leurs propres outils. L'accompagnement se déroule sur 12 heures, à distance, à des horaires flexibles.
 
 Différenciateurs clés :
 - Accompagnement pensé et réalisé par des avocats
@@ -16,11 +16,10 @@ Différenciateurs clés :
 
 ## Offre d'accompagnement
 
-- **Format** : 20 heures d'accompagnement, intra-cabinet ou distanciel
+- **Format** : 12 heures d'accompagnement, à distance, horaires flexibles
 - **Public** : avocats, juristes, professionnels du droit
-- **Effectif** : 5 collaborateurs par session, tarif degressif si davantage de collaborateurs
-- **Tarif** : 5 000 € HT
-- **Lieu** : Paris ou visioconférence
+- **Tarif** : 5 000 € HT, installation des outils comprise pour 10 postes ; au-delà, devis sur mesure
+- **Lieu** : à distance
 - **Réservation** : https://calendar.app.google/8wPcxzAS1XoEpC389
 
 ## Programme détaillé
