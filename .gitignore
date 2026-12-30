@@ -218,3 +218,6 @@ __marimo__/
 .streamlit/secrets.toml
 settings.json
 .env
+
+# Document de travail, non publié
+CLAUDE.md
