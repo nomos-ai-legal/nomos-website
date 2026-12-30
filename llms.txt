@@ -1,6 +1,6 @@
 # Nomos AI — Accompagnement IA juridique pour avocats et juristes
 
-> Nomos AI est une société d'accompagnement spécialisée en intelligence artificielle juridique, à destination des avocats et professionnels du droit. Basée à Paris, France. Baseline : « La délibération juridique, augmentée. »
+> Nomos AI est une société d'accompagnement spécialisée en intelligence artificielle juridique, à destination des avocats et professionnels du droit. Basée à Paris, France. Baseline : « Le discernement juridique augmenté »
 
 ## Ce que nous faisons
 

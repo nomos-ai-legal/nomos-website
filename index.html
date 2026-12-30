@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Nomos — La délibération juridique, augmentée.</title>
+<title>Nomos — Le discernement juridique augmenté</title>
 <meta name="description" content="Nomos accompagne les avocats et juristes dans la maîtrise de l'intelligence artificielle juridique. Outils MCP souverains, pseudonymisation, RGPD, accès structuré aux bases publiques françaises et européennes. Accompagnement à distance, 12 heures." />
 <meta name="keywords" content="accompagnement IA juridique, accompagnement IA avocat, intelligence artificielle avocat, IA droit, accompagnement avocat IA, legaltech, MCP juridique, pseudonymisation, RGPD, accompagnement juriste, IA cabinet d'avocats, droit et intelligence artificielle, IA agentique, Claude légal, Claude juridique, Nomos IA, avocat aux conseils IA, IA recherche juridique, skill avocat, skill droit, formation IA avocat, IA légal, legal AI, legal tech, Nomos IA" />
 <meta name="author" content="Nomos AI" />
@@ -22,7 +22,7 @@
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://nomos-ai.fr/" />
-<meta property="og:title" content="Nomos — La délibération juridique, augmentée." />
+<meta property="og:title" content="Nomos — Le discernement juridique augmenté" />
 <meta property="og:description" content="Accompagnement à l'intelligence artificielle juridique pour avocats et professionnels du droit. Outils MCP, pseudonymisation, accès aux bases publiques françaises et européennes." />
 <meta property="og:locale" content="fr_FR" />
 <meta property="og:site_name" content="Nomos" />
@@ -61,7 +61,7 @@
       "image": "https://nomos-ai.fr/asset/greek-collumns-blue.png",
       "description": "Société d'accompagnement à l'intelligence artificielle juridique à destination des avocats et professionnels du droit. Basée à Paris, France.",
       "email": "contact@nomos-ai.fr",
-      "slogan": "La délibération juridique, augmentée.",
+      "slogan": "Le discernement juridique augmenté",
       "areaServed": "FR",
       "sameAs": [
         "https://www.linkedin.com/company/nomos-ai-formation/"
@@ -601,15 +601,30 @@
   .sources .on button{ background:var(--panel) }
   .sources .on b{ color:var(--color-accent-on-dark) }
   .schema :focus-visible{ outline:2px solid var(--color-accent-on-dark); outline-offset:2px }
+  .narrow{ display:none }
+  /* Écran étroit : un seul fil vertical, question, connecteur, source, réponse */
   @media (max-width:1040px){
-    .wires{ display:none }
-    .schema{ grid-template-columns:minmax(0,1fr); max-width:480px; margin-inline:auto }
-    .schema > *{ grid-column:1 }
-    .chat{ min-height:320px }
-    .desk, .sources{ margin-top:40px; position:relative }
-    .desk::before, .sources::before{ content:""; position:absolute; left:50%; top:-40px; height:40px; width:1.5px; background:var(--line) }
-    .sources{ padding-top:12px }
+    .schema{ --q:121px; --a:140px; grid-template:auto auto minmax(var(--q),auto) / minmax(0,1fr); max-width:480px; margin-inline:auto; padding-left:32px }
+    .schema .narrow{ display:block }
+    .assistant, .chat, .desk{ display:contents }
+    .desk > p, .drop, .files{ display:none }
+    .assistant > b{ order:1 }
+    .assistant > span{ order:2; margin-top:2px }
+    .chat .q{ order:3; justify-self:end; align-self:start; margin:12px 0 20px }
+    .hub{ order:4; min-height:0; padding:10px 16px 10px 12px; display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:12px; align-items:center; text-align:left }
+    .hub img{ width:56px; height:56px; margin:0 }
+    .schema > .narrow{ order:5; margin:12px 0 10px; font-size:14px; font-weight:300; line-height:1.45; color:var(--soft) }
+    .sources{ order:6; grid-column:1; position:relative; flex-flow:row wrap; justify-content:flex-start; gap:6px; padding-bottom:48px }
+    .sources button{ width:auto; min-height:44px; padding:6px 11px; border:1px solid var(--line); transition:background .3s ease, border-color .3s ease }
+    .sources b{ font-size:17.5px }
+    .sources span{ display:none }
+    .sources .on button{ background:var(--color-accent-on-dark); border-color:var(--color-accent-on-dark) }
+    .sources .on b{ color:var(--color-primary) }
+    .sources .on span{ display:block; position:absolute; inset:auto 0 0; height:40px; color:var(--color-text-on-dark) }
+    .chat .narrow{ order:7; margin-top:12px }
+    .chat .a{ order:8; margin-top:8px; min-height:var(--a) }
   }
+  @media (max-width:389px){ .schema{ --q:143px; --a:160px } }
 
   /* ===== FAQ ===== */
   .faq h2{
@@ -872,6 +887,7 @@
           <span>Claude, Mistral ou ChatGPT (Codex)</span>
           <div class="chat">
             <p class="q">Une clause de non-concurrence sans contrepartie financière est-elle licite&nbsp;?</p>
+            <b class="narrow">La réponse, avec sa source</b>
             <p class="a"><span>Non. Elle doit comporter «&nbsp;l'obligation pour l'employeur de verser au salarié une contrepartie financière&nbsp;».</span><a href="https://www.courdecassation.fr/decision/6079b1ab9ba5988459c53061" target="_blank" rel="noopener">Cass. soc., 10 juill. 2002, n°&nbsp;00-45.135, Bull. civ. V, n°&nbsp;239 p.&nbsp;234</a></p>
           </div>
         </div>
@@ -885,6 +901,8 @@
           <div class="drop"><span>pseudonymisation en local</span></div>
           <div class="files"><b>Vos dossiers</b></div>
         </div>
+
+        <p class="narrow">Il interroge la source utile.</p>
 
         <ul class="sources" id="sources">
           <li><button type="button"><b>Textes</b><span>Légifrance, Journal officiel, EUR-Lex</span></button></li>
@@ -1257,10 +1275,21 @@
     const nb = s => s.replace(/ ([?;:!»])/g, '\u00a0$1').replace('société X', 'société\u00a0X').replace(/« /g, '«\u00a0').replace(/(n°|p\.|art\.|L\.|aff\.|req\.|§|pts?|\d(?= [%€])) /gi, '$1\u00a0');
     // Départ au hasard pour chaque source, puis l'exemple suivant à chaque passage
     const turn = examples.map(s => Math.floor(Math.random() * s.length));
-    let current = 1, there = [], back = [], timers = [];
+    let current = 1, there = [], back = [], lit = [], timers = [];
+    const narrow = window.matchMedia('(max-width:1040px)');
     const draw = () => {
       const o = schema.getBoundingClientRect();
       const box = el => { const r = el.getBoundingClientRect(); return { l:r.left-o.left, r:r.right-o.left, y:r.top-o.top+r.height/2 }; };
+      if (narrow.matches) {
+        const x = 6, h = box(document.getElementById('hub'));
+        const from = box(schema.querySelector('.assistant > b')).y, to = box(schema.querySelector('.chat .narrow')).y;
+        there = rows.map(() => `M${x} ${from}V${h.y}`);
+        back = lit = rows.map(() => `M${x} ${h.y}V${to}`);
+        wires.innerHTML = `<path d="M${x} ${from}V${to}M${x} ${h.y}H${h.l}"/><path class="wire-on on" d="M0 0"/><path class="pulse" d="M0 0"/>` +
+          [from, h.y, to].map(y => `<circle cx="${x}" cy="${y}" r="5"/>`).join('');
+        light(current);
+        return;
+      }
       const as = box(document.getElementById('assistant')), h = box(document.getElementById('hub'));
       const desk = box(schema.querySelector('.desk'));
       const mid = (as.r + desk.l) / 2, up = h.y - 14, down = h.y + 14, trunk = desk.r + (box(rows[0]).l - desk.r) / 2;
@@ -1271,6 +1300,7 @@
       });
       there = branch.map(b => `M${as.r} ${up}H${h.l+20}L${h.r-20} ${h.y}${b.out}`);
       back = branch.map(b => `${b.home}L${h.l} ${down}H${as.r}`);
+      lit = branch.map(b => `M${h.r} ${h.y}${b.out}`);
       wires.innerHTML =
         `<path d="M${as.r} ${up}H${h.l}"/><path d="M${as.r} ${down}H${h.l}"/>` +
         `<path d="M${h.l-9} ${up-5}l6 5l-6 5M${as.r+9} ${down-5}l-6 5l6 5"/>` +
@@ -1283,8 +1313,8 @@
     const light = i => {
       current = i;
       rows.forEach((row, n) => row.classList.toggle('on', n === i));
-      wires.querySelectorAll('circle').forEach((c, n) => c.classList.toggle('on', n === i));
-      wires.querySelector('.wire-on').setAttribute('d', i < 0 ? 'M0 0' : wires.querySelectorAll('.wire')[i].getAttribute('d'));
+      wires.querySelectorAll('circle').forEach((c, n) => c.classList.toggle('on', narrow.matches ? i >= 0 : n === i));
+      wires.querySelector('.wire-on').setAttribute('d', i < 0 ? 'M0 0' : lit[i]);
     };
     const run = (d, ms) => {
       const p = wires.querySelector('.pulse');
